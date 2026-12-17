@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  },
+  "name": "pipepanic35",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/server/server.ts --bundle --external:ws --platform=node --format=esm --outfile=dist/server.js && esbuild src/client/main.ts --bundle --platform=browser --format=iife --outfile=public/client.js && esbuild src/server/simtest.ts --bundle --platform=node --format=esm --outfile=dist/simtest.js",
+    "dev": "npm run build && node dist/server.js",
+    "simtest": "npm run build && node dist/simtest.js",
+    "start": "npm run build && node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

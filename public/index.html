@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe Panic 35</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='30' width='60' height='55' rx='8' fill='%232e9e5b'/%3E%3Crect x='12' y='14' width='76' height='22' rx='8' fill='%2337b96a'/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="pipe-icon"></span> Pipe Panic <span class="n35">35</span></div>
+  <div class="head-right">
+    <span id="connStatus" class="muted">not connected</span>
+    <button id="muteBtn" type="button">Sound: on</button>
+  </div>
+</header>
+<main>
+  <section class="game-col">
+    <div class="hud">
+      <div class="hud-box timer-box"><label>TIME</label><span id="hudTimer">35</span></div>
+      <div class="hud-box"><label>COINS</label><span id="hudCoins">0</span></div>
+      <div class="hud-box"><label>ALIVE</label><span id="hudAlive">-</span></div>
+      <div class="hud-box"><label>LOOP</label><span id="hudLoop">1</span></div>
+      <div class="hud-box queue-box"><label>INCOMING</label><span id="hudQueue"></span></div>
+      <div class="target-btns" id="targetBtns">
+        <button data-mode="random" type="button">1 Random</button>
+        <button data-mode="coins" type="button">2 Coins</button>
+        <button data-mode="time" type="button">3 Least time</button>
+        <button data-mode="attackers" type="button">4 Attackers</button>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="game" width="768" height="624"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="card" id="lobbyCard">
+          <h1>Pipe Panic 35</h1>
+          <p class="tag">35 runners. One course. Stomp enemies to buy time and send them to your rivals. Last one standing wins.</p>
+          <label>Your name<input id="nameInput" maxlength="16" value="Adam"></label>
+          <label>Room code<input id="codeInput" maxlength="8" value="MAIN"></label>
+          <button id="joinBtn" class="primary" type="button">Join lobby</button>
+          <div id="lobbyArea" hidden>
+            <p id="lobbyInfo" class="muted"></p>
+            <ul id="lobbyList"></ul>
+            <label id="fillLabel">Fill lobby to
+              <select id="fillSelect"><option>8</option><option>16</option><option selected>35</option></select>
+              players (bots fill the rest)
+            </label>
+            <button id="startBtn" class="primary" type="button">Start match</button>
+            <p class="muted small">Only the host can start. Share the room code with friends.</p>
+          </div>
+          <p class="controls muted small">Move: arrows / WASD &nbsp; Jump: Z / Space &nbsp; Run + fire: X / Shift &nbsp; Target: 1-4 &nbsp; Gamepad supported</p>
+        </div>
+        <div class="card" id="resultsCard" hidden>
+          <h1 id="resultsTitle">Results</h1>
+          <ol id="resultsList"></ol>
+          <button id="againBtn" class="primary" type="button">Back to lobby</button>
+        </div>
+        <div id="countdown" class="countdown" hidden>3</div>
+      </div>
+    </div>
+    <div id="ticker" class="ticker"></div>
+  </section>
+  <aside class="side">
+    <h2>Runners</h2>
+    <div id="opponents" class="opponents"></div>
+  </aside>
+</main>
+<script src="client.js"></script>
+</body>
+</html>
